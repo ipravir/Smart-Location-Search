@@ -1,0 +1,13 @@
+/* Enter your custom styles here */
+/* Constrain column width and force break long contiguous strings */
+.fixedColumn {
+    width: 50% !important;
+    max-width: 50% !important;
+    box-sizing: border-box;
+}
+
+.fixedColumn .sapMText {
+    word-break: break-word !important;
+    overflow-wrap: break-word !important;
+    white-space: normal !important;
+}

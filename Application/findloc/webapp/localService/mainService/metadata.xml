@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="1.0" xmlns:edmx="http://schemas.microsoft.com/ado/2007/06/edmx" xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:sap="http://www.sap.com/Protocols/SAPData">
+    <edmx:DataServices m:DataServiceVersion="2.0">
+        <Schema Namespace="ZGEO_SRV" xml:lang="en" sap:schema-version="1" xmlns="http://schemas.microsoft.com/ado/2008/09/edm">
+            <EntityType Name="country" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Iso2c"/>
+                </Key>
+                <Property Name="Iso2c" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Phncd" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Phone Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Isonm" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="ISO Numeric" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Iso3c" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Country ISO 3 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Txtdr" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Text Direction" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locle" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Locale" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cpitl" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Country Capitlal" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cntnt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Continent" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Arask" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Area Sq KM" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Lattd" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Latitude" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lngtd" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Longitude" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <NavigationProperty Name="countryToNeighbours" Relationship="ZGEO_SRV.countryNneighboursAsso" FromRole="FromRole_countryNneighboursAsso" ToRole="ToRole_countryNneighboursAsso"/>
+                <NavigationProperty Name="countryToFlag" Relationship="ZGEO_SRV.countryFlagAsso" FromRole="FromRole_countryFlagAsso" ToRole="ToRole_countryFlagAsso"/>
+                <NavigationProperty Name="countrToName" Relationship="ZGEO_SRV.countryNameAsso" FromRole="FromRole_countryNameAsso" ToRole="ToRole_countryNameAsso"/>
+                <NavigationProperty Name="countryToRegion" Relationship="ZGEO_SRV.RegionAsso" FromRole="FromRole_RegionAsso" ToRole="ToRole_RegionAsso"/>
+            </EntityType>
+            <EntityType Name="countryNeighbours" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Cntry"/>
+                    <PropertyRef Name="Ngbrs"/>
+                </Key>
+                <Property Name="Cntry" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ngbrs" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="countryFlag" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Cntry"/>
+                </Key>
+                <Property Name="Cntry" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cnflg" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Country Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="countryName" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Spras"/>
+                    <PropertyRef Name="Iso2c"/>
+                </Key>
+                <Property Name="Spras" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Language" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Iso2c" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dscrp" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Geo Location Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="region" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Iso2c"/>
+                </Key>
+                <Property Name="Iso2c" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Altnm" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Alternate Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locid" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Unique Location ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Geoid" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Geo Name ID" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locty" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Location Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locnm" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Location Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ascin" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="ASCII Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lattd" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Latitude" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lngtd" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Longitude" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <EntityType Name="location" sap:content-version="1">
+                <Key>
+                    <PropertyRef Name="Locnm"/>
+                </Key>
+                <Property Name="Iso2c" Type="Edm.String" Nullable="false" MaxLength="2" sap:unicode="false" sap:label="Country ISO 2 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Iso3c" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Country ISO 3 Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Txtdr" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Text Direction" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Phncd" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Phone Code" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locle" Type="Edm.String" Nullable="false" MaxLength="10" sap:unicode="false" sap:label="Locale" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cntnt" Type="Edm.String" Nullable="false" MaxLength="3" sap:unicode="false" sap:label="Continent" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Dscrp" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Geo Location Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cntnm" Type="Edm.String" Nullable="false" MaxLength="25" sap:unicode="false" sap:label="Content Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locty" Type="Edm.String" Nullable="false" MaxLength="50" sap:unicode="false" sap:label="Location Type" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Locnm" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="Location Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Ascin" Type="Edm.String" Nullable="false" MaxLength="200" sap:unicode="false" sap:label="ASCII Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cpitl" Type="Edm.String" Nullable="false" MaxLength="100" sap:unicode="false" sap:label="Country Capitlal" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Arask" Type="Edm.Int32" Nullable="false" sap:unicode="false" sap:label="Area Sq KM" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Waers" Type="Edm.String" Nullable="false" MaxLength="5" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false" sap:semantics="currency-code"/>
+                <Property Name="Curnm" Type="Edm.String" Nullable="false" MaxLength="40" sap:unicode="false" sap:label="Currency" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Altnm" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Alternate Name" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lattd" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Latitude" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Lngtd" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Longitude" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+                <Property Name="Cnflg" Type="Edm.String" Nullable="false" sap:unicode="false" sap:label="Country Flag" sap:creatable="false" sap:updatable="false" sap:sortable="false" sap:filterable="false"/>
+            </EntityType>
+            <Association Name="countryFlagAsso" sap:content-version="1">
+                <End Type="ZGEO_SRV.country" Multiplicity="1" Role="FromRole_countryFlagAsso"/>
+                <End Type="ZGEO_SRV.countryFlag" Multiplicity="1" Role="ToRole_countryFlagAsso"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_countryFlagAsso">
+                        <PropertyRef Name="Iso2c"/>
+                    </Principal>
+                    <Dependent Role="ToRole_countryFlagAsso">
+                        <PropertyRef Name="Cntry"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="countryNameAsso" sap:content-version="1">
+                <End Type="ZGEO_SRV.country" Multiplicity="1" Role="FromRole_countryNameAsso"/>
+                <End Type="ZGEO_SRV.countryName" Multiplicity="1" Role="ToRole_countryNameAsso"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_countryNameAsso">
+                        <PropertyRef Name="Iso2c"/>
+                    </Principal>
+                    <Dependent Role="ToRole_countryNameAsso">
+                        <PropertyRef Name="Iso2c"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="RegionAsso" sap:content-version="1">
+                <End Type="ZGEO_SRV.country" Multiplicity="1" Role="FromRole_RegionAsso"/>
+                <End Type="ZGEO_SRV.region" Multiplicity="*" Role="ToRole_RegionAsso"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_RegionAsso">
+                        <PropertyRef Name="Iso2c"/>
+                    </Principal>
+                    <Dependent Role="ToRole_RegionAsso">
+                        <PropertyRef Name="Iso2c"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <Association Name="countryNneighboursAsso" sap:content-version="1">
+                <End Type="ZGEO_SRV.country" Multiplicity="1" Role="FromRole_countryNneighboursAsso"/>
+                <End Type="ZGEO_SRV.countryNeighbours" Multiplicity="*" Role="ToRole_countryNneighboursAsso"/>
+                <ReferentialConstraint>
+                    <Principal Role="FromRole_countryNneighboursAsso">
+                        <PropertyRef Name="Iso2c"/>
+                    </Principal>
+                    <Dependent Role="ToRole_countryNneighboursAsso">
+                        <PropertyRef Name="Cntry"/>
+                    </Dependent>
+                </ReferentialConstraint>
+            </Association>
+            <EntityContainer Name="ZGEO_SRV_Entities" m:IsDefaultEntityContainer="true" sap:supported-formats="atom json xlsx">
+                <EntitySet Name="countrySet" EntityType="ZGEO_SRV.country" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="countryNeighboursSet" EntityType="ZGEO_SRV.countryNeighbours" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="countryFlagSet" EntityType="ZGEO_SRV.countryFlag" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="countryNameSet" EntityType="ZGEO_SRV.countryName" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="regionSet" EntityType="ZGEO_SRV.region" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <EntitySet Name="locationSet" EntityType="ZGEO_SRV.location" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:pageable="false" sap:content-version="1"/>
+                <AssociationSet Name="RegionAssoSet" Association="ZGEO_SRV.RegionAsso" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="countrySet" Role="FromRole_RegionAsso"/>
+                    <End EntitySet="regionSet" Role="ToRole_RegionAsso"/>
+                </AssociationSet>
+                <AssociationSet Name="countryNameAssoSet" Association="ZGEO_SRV.countryNameAsso" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="countrySet" Role="FromRole_countryNameAsso"/>
+                    <End EntitySet="countryNameSet" Role="ToRole_countryNameAsso"/>
+                </AssociationSet>
+                <AssociationSet Name="countryNneighboursAssoSet" Association="ZGEO_SRV.countryNneighboursAsso" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="countrySet" Role="FromRole_countryNneighboursAsso"/>
+                    <End EntitySet="countryNeighboursSet" Role="ToRole_countryNneighboursAsso"/>
+                </AssociationSet>
+                <AssociationSet Name="countryFlagAssoSet" Association="ZGEO_SRV.countryFlagAsso" sap:creatable="false" sap:updatable="false" sap:deletable="false" sap:content-version="1">
+                    <End EntitySet="countrySet" Role="FromRole_countryFlagAsso"/>
+                    <End EntitySet="countryFlagSet" Role="ToRole_countryFlagAsso"/>
+                </AssociationSet>
+            </EntityContainer>
+            <atom:link rel="self" href="http://192.168.0.113:8050/sap/opu/odata/sap/ZGEO_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+            <atom:link rel="latest-version" href="http://192.168.0.113:8050/sap/opu/odata/sap/ZGEO_SRV/$metadata" xmlns:atom="http://www.w3.org/2005/Atom"/>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>

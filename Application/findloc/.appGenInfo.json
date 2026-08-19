@@ -1,0 +1,23 @@
+{
+  "generationParameters": {
+    "generationDate": "Sat Aug 15 2026 09:46:22 GMT+0000 (Coordinated Universal Time)",
+    "generatorPlatform": "SAP Business Application Studio",
+    "serviceType": "SAP System (ABAP On-Premise)",
+    "metadataFilename": "",
+    "serviceUrl": "http://192.168.0.113:8050/sap/opu/odata/sap/ZGEO_SRV",
+    "appName": "findloc",
+    "appTitle": "Find Location",
+    "appDescription": "Find Location",
+    "appNamespace": "findloc",
+    "ui5Theme": "sap_horizon",
+    "ui5Version": "1.151.0",
+    "enableEslint": true,
+    "enableTypeScript": false,
+    "showMockDataInfo": true,
+    "generatorVersion": "1.30.0",
+    "template": "Basic V2",
+    "generatorName": "SAP Fiori Application Generator",
+    "entityRelatedConfig": [],
+    "launchText": "To launch the generated application, run the following from the generated application root folder:\n\n```\n    npm start\n```"
+  }
+}

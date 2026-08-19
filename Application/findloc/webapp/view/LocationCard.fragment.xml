@@ -1,0 +1,116 @@
+<core:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:card="sap.f.cards"
+    xmlns:core="sap.ui.core"
+>
+    <Dialog
+        id="locationDialog"
+        title="{i18n>cardDialogTitle}"
+        contentWidth="520px"
+        resizable="false"
+        draggable="true"
+        titleAlignment="Center"
+    >
+        <content>
+            <VBox class="sapUiSmallMargin">
+                <f:Card class="sapUiTinyMarginBottom">
+                    <f:header>
+                        <card:Header
+                            title="{selectedSpot>/locationName}"
+                            subtitle="{selectedSpot>/countryName}-{selectedSpot>/contentName}"
+                            iconSrc="sap-icon://map-marker"
+                        />
+                    </f:header>
+                    <f:content>
+                        <VBox class="sapUiSmallMargin">
+                            <!-- Header Info with Base64 Country Flag -->
+                            <HBox
+                                alignItems="Center"
+                                justifyContent="SpaceBetween"
+                                class="sapUiMediumMarginBottom"
+                            >
+                                <VBox>
+                                    <Title
+                                        text="{selectedSpot>/countryCapital}"
+                                        level="H3"
+                                        wrapping="true"
+                                    />
+                                    <Label
+                                        text="{i18n>lblCapital}"
+                                        class="sapUiTinyMarginTop"
+                                    />
+                                </VBox>
+                                <Avatar
+                                    src="{selectedSpot>/countryFlag}"
+                                    displaySize="L"
+                                    displayShape="Square"
+                                    fallbackIcon="sap-icon://flag"
+                                    class="sapUiTinyMarginEnd"
+                                />
+                            </HBox>
+
+                            <!-- Responsive Grid using CSS word-break rules -->
+                            <VBox width="100%">
+                                <HBox renderType="Bare" class="sapUiTinyMarginBottom" width="100%">
+                                    <VBox class="fixedColumn sapUiTinyMarginEnd">
+                                        <Label text="{i18n>lblIso2}:" />
+                                        <Text text="{selectedSpot>/iso2Code}" wrapping="true" />
+                                    </VBox>
+                                    <VBox class="fixedColumn">
+                                        <Label text="{i18n>lblIso3}:" />
+                                        <Text text="{selectedSpot>/iso3Code}" wrapping="true" />
+                                    </VBox>
+                                </HBox>
+
+                                <HBox renderType="Bare" class="sapUiTinyMarginBottom" width="100%">
+                                    <VBox class="fixedColumn sapUiTinyMarginEnd">
+                                        <Label text="{i18n>lblPhoneCode}:" />
+                                        <Text text="{selectedSpot>/phoneCode}" wrapping="true" />
+                                    </VBox>
+                                    <VBox class="fixedColumn">
+                                        <Label text="{i18n>lblCurrency}:" />
+                                        <Text text="{selectedSpot>/currency}" wrapping="true" />
+                                    </VBox>
+                                </HBox>
+
+                                <HBox renderType="Bare" class="sapUiTinyMarginBottom" width="100%">
+                                    <VBox class="fixedColumn sapUiTinyMarginEnd">
+                                        <Label text="{i18n>lblArea}:" />
+                                        <Text text="{selectedSpot>/areaSqKm} sq km" wrapping="true" />
+                                    </VBox>
+                                    <VBox class="fixedColumn">
+                                        <Label text="{i18n>lblAltName}:" />
+                                        <Text
+                                            text="{selectedSpot>/alternateName}"
+                                            wrapping="true"
+                                            maxLines="3"
+                                        />
+                                    </VBox>
+                                </HBox>
+                            </VBox>
+
+                            <!-- External Link Section -->
+                            <VBox class="sapUiMediumMarginTop">
+                                <Link
+                                    text="{i18n>linkOpenGoogleMaps}"
+                                    href="{selectedSpot>/googleMapsUrl}"
+                                    target="_blank"
+                                    icon="sap-icon://map-fill"
+                                    press=".onOpenGoogleMaps"
+                                />
+                            </VBox>
+                        </VBox>
+                    </f:content>
+                </f:Card>
+            </VBox>
+        </content>
+        <beginButton>
+            <Button
+                text="{i18n>btnClose}"
+                type="Emphasized"
+                press=".onCloseLocationDialog"
+            />
+        </beginButton>
+    </Dialog>
+</core:FragmentDefinition>

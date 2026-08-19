@@ -1,0 +1,20 @@
+    {
+        "regionProperties": [
+            {
+                "code": "EU",
+                "legend": "Europe",
+                "color": "rgba(184,225,245,1.0)",
+                "tooltip": "Europe\r\n\r\nPopulation: 743 Mio"
+            },
+            {
+                "code": "NA",
+                "legend": "North America",
+                "color": "rgba(5,71,102,1.0)"
+            },
+            {
+                "code": "AS",
+                "legend": "Asia",
+                "color": "rgba(92,186,229,1.0)"
+            }
+        ]
+    }

@@ -1,0 +1,15 @@
+---
+applications:
+  - name: sap-mcp-server
+    memory: 512M
+    disk_quota: 512M
+    random-route: true
+    buildpacks:
+      - python_buildpack
+    command: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 2
+    env:
+      PYTHONUNBUFFERED: "1"
+    services:
+      - btp-destination-service-instance   # Bound Destination Service instance
+      - btp-xsuaa-service-instance        # Bound XSUAA instance (if app is secured)
+      - btp-connectivity-service-instance   # (Optional) Required if On-Premise SAP S/4HANA via Cloud Connector

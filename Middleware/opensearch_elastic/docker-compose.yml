@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  fastapi-api:
+    build: .
+    container_name: geospatial-search-api
+    ports:
+      - "8000:8000"
+    environment:
+      # Point this directly to your actual remote/local OpenSearch instance!
+      # For a remote cluster: https://your-opensearch-domain.com:9200
+      # For a local host instance running outside Docker: http://host.docker.internal:9200
+      - OPENSEARCH_HOST=https://host.docker.internal:9200
+      - OPENSEARCH_USERNAME=admin
+      - OPENSEARCH_PASSWORD=PASSWORD
+      - OPENSEARCH_VERIFY_CERTS=false
